@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14"
+  },
+  "scripts": {
+    "dev": "nodemon --legacy-watch server.js"
+  }
+}
