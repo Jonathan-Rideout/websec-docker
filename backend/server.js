@@ -18,6 +18,7 @@ app.get("/", (req, res) => {
 
 // login
 app.post("/login", async (req, res) => {
+  console.log(req.body);
   const {username, password} = req.body;
   const user = USERS.find(usr => usr.username === username && usr.password === password);
   
@@ -28,6 +29,7 @@ app.post("/login", async (req, res) => {
       sameSite: 'lax',
       maxAge: 43200000 // 12 hours 
     });
+    res.redirect('/dashboard');
     res.status(200).send(JSON.stringify(user))
   } else {
     res.status(401).send(JSON.stringify({error: "Incorrect credentials"}))
