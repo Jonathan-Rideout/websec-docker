@@ -3,7 +3,7 @@ const cors = require("cors");
 const app = express()
 
 app.use(cors());
-
+app.use(express.json())
 
 // Users - Hardcoded for the sake of this being an example vulnerability project
 
@@ -28,8 +28,10 @@ app.post("/login", async (req, res) => {
       sameSite: 'lax',
       maxAge: 43200000 // 12 hours 
     });
+    res.status(200).send(JSON.stringify(user))
+  } else {
+    res.status(401).send(JSON.stringify({error: "Incorrect credentials"}))
   }
-
 })
 
 // logout
