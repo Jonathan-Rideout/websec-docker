@@ -25,7 +25,7 @@ app.post("/login", async (req, res) => {
     res.cookie("user", JSON.stringify(user), {
       httpOnly: true,
       secure: false,
-      sameSite: 'lax'
+      sameSite: 'lax',
       maxAge: 43200000 // 12 hours 
     });
   }
