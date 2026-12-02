@@ -12,7 +12,7 @@ createRoot(document.getElementById('root')!).render(
             </nav>
             <Routes>
                 <Route path="/" element={<App />} />
-                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/dashboard/:userId" element={<Dashboard />} />
             </Routes>
         </BrowserRouter>
     </StrictMode>

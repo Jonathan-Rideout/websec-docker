@@ -1,25 +1,36 @@
-import "./App.css";
+import "./app.css";
 import {useEffect, useState} from "react";
+import {useParams} from "react-router";
 
 function Dashboard() {
-    //const [user, setUser] = useState({username: "user", password: "", uid: -1, secretdata: "loading..."})
+    const [user, setUser] = useState({username: "user", password: "", uid: -1, secretdata: "loading..."})
+    const { userId } = useParams();
 
     useEffect(() => {
-        /*function getCookie(name) {
-            const cookies = document.cookie.split("; ");
+        const fetchData = async () => {
+            const response = await fetch(
+                "http://localhost:3001/user",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
 
-            const cookie = cookies.find(row =>
-                row.startsWith(name + "=")
+                    body: JSON.stringify({
+                        uid: userId,
+                    })
+                }
             );
 
-            return cookie
-                ? decodeURIComponent(cookie.split("=").slice(1).join("="))
-                : null;
-        }*/
-        console.log(document.cookie);
+            const result = await response.json();
 
-        //setUser(getCookie("user "));
-    })
+            console.log(result)
+
+            setUser(result)
+        }
+
+        fetchData();
+    }, [userId])
 
     return (
         <div className="Dashboard">

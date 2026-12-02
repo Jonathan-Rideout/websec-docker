@@ -1,5 +1,5 @@
 import "./app.css";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 function App() {
     const navigate = useNavigate();
@@ -21,7 +21,6 @@ function App() {
                 "http://localhost:3001/login",
                 {
                     method: "POST",
-
                     headers: {
                         "Content-Type": "application/json"
                     },
@@ -37,7 +36,8 @@ function App() {
 
             if (result['uid']) {
                 console.log(result['uid']);
-                navigate('/dashboard');
+
+                navigate('/dashboard/'+result['uid']);
             }
 
             console.log(result);
