@@ -1,11 +1,11 @@
 import "./App.css";
 import {useEffect, useState} from "react";
 
-function App() {
-    const [user, setUser] = useState({username: "user", password: "", uid: -1, secretdata: "loading..."})
+function Dashboard() {
+    //const [user, setUser] = useState({username: "user", password: "", uid: -1, secretdata: "loading..."})
 
     useEffect(() => {
-        function getCookie(name) {
+        /*function getCookie(name) {
             const cookies = document.cookie.split("; ");
 
             const cookie = cookies.find(row =>
@@ -15,7 +15,7 @@ function App() {
             return cookie
                 ? decodeURIComponent(cookie.split("=").slice(1).join("="))
                 : null;
-        }
+        }*/
         console.log(document.cookie);
 
         //setUser(getCookie("user "));
@@ -27,4 +27,4 @@ function App() {
     );
 }
 
-export default App;
+export default Dashboard;

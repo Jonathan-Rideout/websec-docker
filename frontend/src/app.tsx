@@ -1,6 +1,8 @@
 import "./app.css";
+import { useNavigate } from 'react-router-dom';
 
 function App() {
+    const navigate = useNavigate();
 
     const handleSubmit = async (event: any) => {
         event.preventDefault();
@@ -32,6 +34,11 @@ function App() {
             );
 
             const result = await response.json();
+
+            if (result['uid']) {
+                console.log(result['uid']);
+                navigate('/dashboard');
+            }
 
             console.log(result);
 
