@@ -29,12 +29,12 @@ app.post("/login", async (req, res) => {
   const user = USERS.find(usr => usr.username === username && usr.password === password);
   
   if (user) {
-    res.cookie("user", JSON.stringify(user), {
-      httpOnly: true,
-      secure: false,
-      sameSite: 'lax',
-      maxAge: 43200000 // 12 hours 
-    });
+    //res.cookie("user", JSON.stringify(user), {
+    //  httpOnly: true,
+    //  secure: false,
+    //  sameSite: 'lax',
+    //  maxAge: 43200000 // 12 hours 
+    //});
     //console.log(`${user.uid}`);
     //res.redirect(`/dashboard/${user.uid}`);
     console.log("USER: ", user)
