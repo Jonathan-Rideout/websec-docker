@@ -1,6 +1,8 @@
 import "./app.css";
+import { useNavigate } from 'react-router';
 
 function App() {
+    const navigate = useNavigate();
 
     const handleSubmit = async (event: any) => {
         event.preventDefault();
@@ -12,28 +14,30 @@ function App() {
             password: formData.get("password")
         };
 
-        console.log(data);
+        //console.log(data);
 
         try {
             const response = await fetch(
                 "http://localhost:3001/login",
                 {
                     method: "POST",
-
                     headers: {
                         "Content-Type": "application/json"
                     },
 
-                    body: JSON.stringify({
-                        username: "Jonathan",
-                        password: "1234"
-                    })
+                    body: JSON.stringify(data)
                 }
             );
 
             const result = await response.json();
 
-            console.log(result);
+            if (result['uid']) {
+                console.log(result['uid']);
+
+                navigate('/dashboard/'+result['uid']);
+            }
+
+            //console.log(result);
 
         } catch (error) {
             console.log("Error:", error);
