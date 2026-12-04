@@ -14,7 +14,7 @@ function App() {
             password: formData.get("password")
         };
 
-        console.log(data);
+        //console.log(data);
 
         try {
             const response = await fetch(
@@ -37,7 +37,7 @@ function App() {
                 navigate('/dashboard/'+result['uid']);
             }
 
-            console.log(result);
+            //console.log(result);
 
         } catch (error) {
             console.log("Error:", error);

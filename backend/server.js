@@ -2,14 +2,20 @@ const express = require("express");
 const cors = require("cors");
 const app = express()
 
-app.use(cors());
+app.use(cors(
+  {
+    origin: "http://localhost:3000",
+    credentials: true
+  }
+));
 app.use(express.json())
 
 // Users - Hardcoded for the sake of this being an example vulnerability project
 
 const USERS = [
   {username: "Jonathan", password: "1234", uid: 1, secretdata: "The password I use for everything is 1234. I hope nobody can see this!"},
-  {username: "test", password: "test", uid: 2, secretdata: "test data"}
+  {username: "Admin", password: "admin", uid: 2, secretdata: "The company credit card number is 1432 4132 4132 1234"},
+  {username: "Wen", password: "wen", uid: 3, secretdata: "My authentication token is fhifyf7dh7sd9hfds9"}
 ];
 
 app.get("/", (req, res) => {
@@ -29,8 +35,10 @@ app.post("/login", async (req, res) => {
       sameSite: 'lax',
       maxAge: 43200000 // 12 hours 
     });
-    res.redirect('/dashboard');
-    res.status(200).send(JSON.stringify(user))
+    //console.log(`${user.uid}`);
+    //res.redirect(`/dashboard/${user.uid}`);
+    console.log("USER: ", user)
+    res.status(200).send(user)
   } else {
     res.status(401).send(JSON.stringify({error: "Incorrect credentials"}))
   }
@@ -41,6 +49,21 @@ app.post("/logout", async (req, res) => {
   res.clearCookie("user", {
     secure: false
   })
+})
+
+// get user data
+app.post("/user", async (req, res) => {
+  console.log("GETTING USER DATA")
+  const { uid } = req.body;
+  const userdata = USERS.find(usr => usr.uid == uid)
+
+  if(userdata) {
+    console.log("HERE")
+    return res.status(200).json(userdata)
+  }
+  else {
+    return res.status(404).json()
+  }
 })
 
 

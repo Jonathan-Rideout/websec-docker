@@ -22,11 +22,15 @@ function Dashboard() {
                 }
             );
 
+            console.log("AWAITING.")
+
             const result = await response.json();
 
-            console.log(result)
+            console.log("RESULT RECEIVED: ", result)
 
             setUser(result)
+
+            console.log("SET USER: ", user)
         }
 
         fetchData();
@@ -34,6 +38,8 @@ function Dashboard() {
 
     return (
         <div className="Dashboard">
+          <h1>{user.username}'s Notes</h1>
+          <p>{user.secretdata}</p>
         </div>
     );
 }
