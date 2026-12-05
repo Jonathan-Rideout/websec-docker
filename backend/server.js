@@ -1,6 +1,6 @@
-const express = require("express");
-const cors = require("cors");
-const app = express()
+import express from "express";
+import cors from "cors";
+export const app = express();
 
 app.use(cors(
   {
@@ -66,7 +66,6 @@ app.post("/user", async (req, res) => {
   }
 })
 
-
-app.listen(3001, () => {
-  console.log("Server is running")
-});
+// app.listen(3000, () => {
+//   console.log("Server is running");
+// });
