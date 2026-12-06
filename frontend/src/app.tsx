@@ -21,6 +21,7 @@ function App() {
                 "http://localhost:3001/login",
                 {
                     method: "POST",
+                    credentials: "include",
                     headers: {
                         "Content-Type": "application/json"
                     },
@@ -31,13 +32,9 @@ function App() {
 
             const result = await response.json();
 
-            if (result['uid']) {
-                console.log(result['uid']);
-
-                navigate('/dashboard/'+result['uid']);
+            if (response.ok) {
+                navigate('/dashboard');
             }
-
-            //console.log(result);
 
         } catch (error) {
             console.log("Error:", error);

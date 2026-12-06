@@ -1,10 +1,10 @@
 import "./app.css";
 import {useEffect, useState} from "react";
-import {useParams} from "react-router";
+import {useParams, useNavigate} from "react-router";
 
 function Dashboard() {
-    const [user, setUser] = useState({username: "user", password: "", uid: -1, secretdata: "loading..."})
-    const { userId } = useParams();
+    const [user, setUser] = useState({username: "user", uid: -1, secretdata: "loading..."})
+    const navigate = useNavigate();
 
     useEffect(() => {
         const fetchData = async () => {
@@ -12,13 +12,10 @@ function Dashboard() {
                 "http://localhost:3001/user",
                 {
                     method: "POST",
+                    credentials: "include",
                     headers: {
                         "Content-Type": "application/json"
                     },
-
-                    body: JSON.stringify({
-                        uid: userId,
-                    })
                 }
             );
 
@@ -34,7 +31,7 @@ function Dashboard() {
         }
 
         fetchData();
-    }, [userId])
+    }, [navigate])
 
     return (
         <div className="Dashboard">

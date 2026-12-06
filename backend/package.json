@@ -6,5 +6,8 @@
   },
   "scripts": {
     "dev": "nodemon --legacy-watch server.js"
+  },
+  "devDependencies": {
+    "cookie-parser": "^1.4.7"
   }
 }
