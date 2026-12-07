@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser"
 export const app = express();
+import bcrypt from 'bcrypt';
 
 app.use(cors(
   {
@@ -28,9 +29,9 @@ function authorize(req, res, next) {
 
 // Users - Hardcoded for the sake of this being an example vulnerability project
 const USERS = [
-  {username: "Jonathan", password: "1234", uid: 1, secretdata: "The password I use for everything is 1234. I hope nobody can see this!"},
-  {username: "Admin", password: "admin", uid: 2, secretdata: "The company credit card number is 1432 4132 4132 1234"},
-  {username: "Wen", password: "wen", uid: 3, secretdata: "My authentication token is fhifyf7dh7sd9hfds9"}
+  {username: "Jonathan", password: "$2a$12$E/rtf/rlXm3B8W5N7Ebu3uEFCpPFLqJxSjQt7c6e1yKsfgD2I/Lnq", uid: 1, secretdata: "The password I use for everything is 1234. I hope nobody can see this!"},
+  {username: "Admin", password: "$2a$12$qaBlTJf4HlpHzU/s1L6Fsu5uGSHrt/hkOhFfv9ALq1.qeskKrXv2G", uid: 2, secretdata: "The company credit card number is 1432 4132 4132 1234"},
+  {username: "Wen", password: "$2a$12$WdC7UqMzUEVQLPL10OkuJ.doR.pGnqrPNr2P0fh/9BS5/SLVYLlYa", uid: 3, secretdata: "My authentication token is fhifyf7dh7sd9hfds9"}
 ];
 
 
@@ -38,7 +39,12 @@ const USERS = [
 // login
 app.post("/login", async (req, res) => {
   const {username, password} = req.body;
-  const user = USERS.find(usr => usr.username === username && usr.password === password);
+  const user = USERS.find(usr => usr.username === username);
+
+  if (!user) {
+    return res.status(401).send('No user found.');
+  }
+  const correctPassword = await bcrypt.compare(password, user.password);
   
   if (user) {
     res.cookie("uid", String(user.uid), {

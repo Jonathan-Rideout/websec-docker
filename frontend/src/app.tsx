@@ -11,7 +11,7 @@ function App() {
 
         const data = {
             username: formData.get("username"),
-            password: formData.get("password")
+            hpassword: formData.get("password")
         };
 
         //console.log(data);
