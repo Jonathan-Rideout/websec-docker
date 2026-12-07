@@ -4,14 +4,12 @@ import cookieParser from "cookie-parser"
 export const app = express();
 import bcrypt from 'bcrypt';
 
-app.use(express.json());
-
-app.use(cors(
-  {
+app.use(
+  cors({
     origin: "http://localhost:3000",
-    credentials: true
-  }
-));
+    credentials: true,
+  }),
+);
 app.use(express.json())
 app.use(cookieParser("secret here"))
 
@@ -41,25 +39,23 @@ const USERS = [
 // login
 app.post("/login", async (req, res) => {
   const {username, password} = req.body;
-  console.log('password: '+password)
   const user = USERS.find(usr => usr.username === username);
 
   if (!user) {
     return res.status(401).send('No user found.');
   }
-  const correctPassword = await bcrypt.compare(password, user.password);
-  
-  if (correctPassword) {
+
+  if (await bcrypt.compare(password, user.password)) {
     res.cookie("uid", String(user.uid), {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: 'lax',
       maxAge: 43200000, // 12 hours
-      signed: true
+      signed: false
     });
     res.status(200).json({uid: user.uid, username: user.username})
   } else {
-    res.status(401).send(JSON.stringify({error: "Incorrect credentials"}))
+    res.status(401).json({error: "Incorrect credentials"})
   }
 })
 
@@ -72,7 +68,7 @@ app.post("/logout", async (req, res) => {
       sameSite: 'lax',
       signed: true
   })
-  res.sendstatus(204)
+  res.sendStatus(204)
 })
 
 
