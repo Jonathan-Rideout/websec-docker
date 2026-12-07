@@ -4,6 +4,8 @@ import cookieParser from "cookie-parser"
 export const app = express();
 import bcrypt from 'bcrypt';
 
+app.use(express.json());
+
 app.use(cors(
   {
     origin: "http://localhost:3000",
@@ -39,6 +41,7 @@ const USERS = [
 // login
 app.post("/login", async (req, res) => {
   const {username, password} = req.body;
+  console.log('password: '+password)
   const user = USERS.find(usr => usr.username === username);
 
   if (!user) {
@@ -46,7 +49,7 @@ app.post("/login", async (req, res) => {
   }
   const correctPassword = await bcrypt.compare(password, user.password);
   
-  if (user) {
+  if (correctPassword) {
     res.cookie("uid", String(user.uid), {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
