@@ -535,3 +535,9 @@ nav {
     flex-direction: row;
     justify-content: center;
 }
+
+.Dashboard p{
+    background-color: var(--accent-bg);
+    padding: 20px;
+    border-radius: 5px;
+}
