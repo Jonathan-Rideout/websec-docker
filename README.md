@@ -12,7 +12,7 @@ We also used https://github.com/kevquirk/simple.css as a basic template to which
 
 # Security Problem
 
-When logging into the dashboard, the user ID is in the URL, e.g., `localhost:3000/dashboard/<uid>`. The user IDs are also all sequential (1, 2, 3).
+When logging into the dashboard, the user ID is in the URL, e.g., `localhost:3000/dashboard/<uid>`. The user IDs are also all sequential (1, 2, 3). This is based on the hotmail issue with microsoft in 1999 where they had a script that had an unsecured endpoint that did not require a password to access information.
 
 # Attack
 
@@ -25,3 +25,7 @@ We removed the user ID from the dashboard URL. This info is now stored in a sign
 # Findings
 
 The defense was very effective. It locked all the sensitive data behind endpoints that require an authenticated cookie to access, which can only be obtained by logging in with the correct credentials.
+
+# Styles
+
+We based our project in simple.css from https://github.com/kevquirk/simple.css
