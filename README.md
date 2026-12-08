@@ -12,7 +12,7 @@ We also used https://github.com/kevquirk/simple.css as a basic template to which
 
 # Security Problem
 
-When logging into the dashboard, the user ID is in the URL, e.g., `localhost:3000/dashboard/<uid>`. The user IDs are also all sequential (1, 2, 3). This is based on the hotmail issue with microsoft in 1999 where they had a script that had an unsecured endpoint that did not require a password to access information.
+When logging into the dashboard, the user ID is in the URL, e.g., `localhost:3000/dashboard/<uid>`. The user IDs are also all sequential (1, 2, 3). This is based on the hotmail issue with microsoft in 2001 where someone could manipulate the address to access someone elses emails and took 3 weeks to get patched.
 
 # Attack
 
