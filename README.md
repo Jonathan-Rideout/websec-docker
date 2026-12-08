@@ -1,7 +1,8 @@
-Mostly this guide to set up the skeleton of the project
+We used this guide to set up the skeleton of the project
 https://medium.com/@tomas.ew88/recently-i-was-setting-up-docker-to-work-with-a-vite-project-and-also-an-express-server-ab65456e64d5
 
-This is the fixed branch of the repo
+We also used https://github.com/kevquirk/simple.css as a basic template to which we adjusted to fit what we wanted
+
 
 # Setup
 
@@ -15,11 +16,11 @@ When logging into the dashboard, the user ID is in the URL, e.g., `localhost:300
 
 # Attack
 
-Accessing another's user's private info is as simple as replacing the user ID in the URL with a different one. Discovering everyone's user ID can be done trivally by scanning through all possible IDs. Accessing `localhost:3000/dashboard/2` will show you the admin's private info even if you didn't log in at all.
+Accessing another's user's private info is as simple as replacing the user ID in the URL with a different one. Discovering everyone's user ID can be done trivially by scanning through all possible IDs. Accessing `localhost:3000/dashboard/2` will show you the admin's private info even if you didn't log in at all.
 
 # Defense
 
-We removed the user ID from the dashboard URL. This info is now stored in an signed cookie using the `cookie-parser` package to prevent trivial spoofing. The `cookie-parser` package uses a secret to sign cookies to enable the server to differentiate between cookies it sent and cookies the client made up.
+We removed the user ID from the dashboard URL. This info is now stored in a signed cookie using the `cookie-parser` package to prevent trivial spoofing. The `cookie-parser` package uses a secret to sign cookies to enable the server to differentiate between cookies it sent and cookies the client made up.
 
 # Findings
 
