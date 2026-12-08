@@ -51,7 +51,7 @@ app.post("/login", async (req, res) => {
       secure: process.env.NODE_ENV === "production",
       sameSite: 'lax',
       maxAge: 43200000, // 12 hours
-      signed: false
+      signed: true
     });
     res.status(200).json({uid: user.uid, username: user.username})
   } else {
